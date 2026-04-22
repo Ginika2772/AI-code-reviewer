@@ -1,63 +1,247 @@
 * {
-  margin: 0%;
-  padding: 0%;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  height: 100%;
-  width: 100%;
+body {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Fira Code', monospace;
+  height: 100vh;
+  overflow: hidden;
 }
 
-main {
-  height: 100%;
-  width: 100%;
-  padding: 1.5rem;
+.app-wrapper {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  height: 100vh;
 }
 
-main .left,
-main .right {
-  height: 100%;
-  flex-basis: 50%;
-  border-radius: 0.7rem;
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  flex-shrink: 0;
 }
 
-main .left {
-  background-color: #000000;
-  position: relative;
+.topbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #d4d4d4;
+  letter-spacing: 0.03em;
 }
 
-.left .code,
-.code pre,
-.code pre code {
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  border-radius: 0.7rem;
-  background-color: #0c0c0c;
-}
-
-main .left .review {
-  position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  background-color: rgb(219, 219, 255);
-  color: #000000;
-  padding: 0.5rem 2rem;
-  font-weight: 500;
+.history-toggle {
+  background: #0e639c;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
   cursor: pointer;
-  user-select: none;
-  border-radius: 0.7rem;
+  font-size: 13px;
+  font-family: inherit;
+  transition: background 0.15s;
 }
 
+.history-toggle:hover {
+  background: #1177bb;
+}
 
-main .right {
-  background-color: #343434;
-  padding: 1rem 2rem;
-  font-size: 1.5rem;
+/* App body */
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* History sidebar */
+.history-sidebar {
+  width: 260px;
+  background: #252526;
+  border-right: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.history-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9d9d9d;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #3c3c3c;
+}
+
+.history-empty {
+  font-size: 13px;
+  color: #6e6e6e;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.history-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.history-item {
+  position: relative;
+  padding: 10px 16px;
+  border-bottom: 1px solid #2d2d2d;
+  cursor: pointer;
+  transition: background 0.1s;
+  padding-right: 36px;
+}
+
+.history-item:hover {
+  background: #2a2d2e;
+}
+
+.history-item.active {
+  background: #094771;
+}
+
+.history-code-preview {
+  display: block;
+  font-size: 12px;
+  color: #ce9178;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.history-date {
+  font-size: 11px;
+  color: #6e6e6e;
+}
+
+.history-delete {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #6e6e6e;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.history-delete:hover {
+  background: #5a1d1d;
+  color: #f48771;
+}
+
+/* Main content */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  border-right: 1px solid #3c3c3c;
+}
+
+.code {
+  flex: 1;
   overflow: auto;
+  border-radius: 6px;
+  background: #1e1e1e;
+}
+
+.review {
+  background: #0e639c;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.review:hover {
+  background: #1177bb;
+}
+
+.review.loading {
+  background: #3c3c3c;
+  cursor: not-allowed;
+  color: #9d9d9d;
+}
+
+.right {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  line-height: 1.7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+.loading-msg,
+.placeholder-msg {
+  color: #6e6e6e;
+  font-size: 14px;
+  margin-top: 40px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Markdown styles */
+.right h1, .right h2, .right h3 {
+  color: #4ec9b0;
+  margin: 16px 0 8px;
+}
+
+.right p {
+  margin-bottom: 10px;
+}
+
+.right code {
+  background: #2d2d2d;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+}
+
+.right pre {
+  background: #2d2d2d;
+  padding: 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.right ul, .right ol {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.right li {
+  margin-bottom: 4px;
 }
